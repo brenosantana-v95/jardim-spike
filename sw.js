@@ -1,5 +1,5 @@
 /* Service worker do spike: só a casca. Respostas da API nunca passam por aqui (são POST para outra origem). */
-var VERSAO = "v2";
+var VERSAO = "v3";
 var CACHE = "jt-spike-casca-" + VERSAO;
 var CASCA = [
   "./", "index.html", "estilo.css", "config.js", "app.js", "manifest.webmanifest",
@@ -8,7 +8,10 @@ var CASCA = [
 
 self.addEventListener("install", function (e) {
   /* Sem skipWaiting aqui: a página mostra "Nova versão disponível" e o usuário decide. */
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CASCA); }));
+  /* cache:"reload" fura o cache HTTP do GitHub Pages (max-age=600), senão a versão nova guardaria arquivos velhos. */
+  e.waitUntil(caches.open(CACHE).then(function (c) {
+    return c.addAll(CASCA.map(function (u) { return new Request(u, { cache: "reload" }); }));
+  }));
 });
 
 self.addEventListener("activate", function (e) {
