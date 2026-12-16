@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://oauth2.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com blob:; img-src 'self' data: blob: https://*.googleusercontent.com; object-src 'none'; base-uri 'self'">
+<title>JT Spike H0</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#56755a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="JT Spike">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <h1>Spike H0 – versão híbrida</h1>
+  <p class="sub">Página de teste descartável, só com dados fictícios. <span id="versao"></span></p>
+</header>
+
+<div id="faixaAtualizar" class="faixa" hidden>
+  Nova versão disponível – <button id="btnAtualizar">atualizar</button>
+</div>
+
+<main>
+  <section class="cartao">
+    <h2>Aparelho</h2>
+    <pre id="aparelho"></pre>
+    <button id="btnInstalar" hidden>Instalar o app</button>
+    <p class="dica" id="dicaIos" hidden>iPhone: Compartilhar → Adicionar à Tela de Início.</p>
+  </section>
+
+  <section class="cartao">
+    <h2>1. Conexão com o servidor (CORS)</h2>
+    <button id="btn1">Testar (3 pings)</button>
+    <pre id="out1"></pre>
+  </section>
+
+  <section class="cartao">
+    <h2>2 e 3. Login com o Google e sessão</h2>
+    <p id="semCliente" class="aviso" hidden>ID de cliente OAuth ainda não configurado.</p>
+    <p>A. Botão do Google (GIS):</p>
+    <div id="botaoGoogle"></div>
+    <p>B. Plano B (redirecionamento OpenID):</p>
+    <button id="btnRedir">Entrar por redirecionamento</button>
+    <p>C. Login silencioso (One Tap):</p>
+    <button id="btnSilencioso">Tentar login silencioso</button>
+    <pre id="out2"></pre>
+    <button id="btnSair">Sair (apaga sessão e IndexedDB)</button>
+  </section>
+
+  <section class="cartao">
+    <h2>4. Latência</h2>
+    <button id="btn4">20 leituras + 5 lotes de 4</button>
+    <pre id="out4"></pre>
+  </section>
+
+  <section class="cartao">
+    <h2>5. Arquivo de 10 MB</h2>
+    <button id="btn5">Enviar e baixar PDF de 10 MB</button>
+    <pre id="out5"></pre>
+    <iframe id="ver5" title="PDF de 10 MB" hidden></iframe>
+    <a id="abrir5" target="_blank" rel="noopener" hidden>Abrir o PDF baixado</a>
+  </section>
+
+  <section class="cartao">
+    <h2>6. PWA: instalação, atualização e IndexedDB</h2>
+    <button id="btnSwUpdate">Procurar nova versão</button>
+    <button id="btnIdb">Ver IndexedDB</button>
+    <pre id="out6"></pre>
+  </section>
+
+  <section class="cartao">
+    <h2>7. Três fotos em um PDF</h2>
+    <label class="bloco">Fotos da câmera (opcional, até 3):
+      <input id="fotos" type="file" accept="image/*" capture="environment" multiple>
+    </label>
+    <button id="btn7">Gerar PDF (usa fotos de teste se não escolher)</button>
+    <pre id="out7"></pre>
+    <iframe id="ver7" title="PDF das fotos" hidden></iframe>
+    <a id="abrir7" target="_blank" rel="noopener" hidden>Abrir o PDF gerado</a>
+  </section>
+
+  <section class="cartao">
+    <h2>Conferências manuais</h2>
+    <label class="bloco"><input type="checkbox" data-manual="login_voltou_app"> O login abriu e voltou para o app</label>
+    <label class="bloco"><input type="checkbox" data-manual="pdf10_visivel"> O PDF de 10 MB apareceu</label>
+    <label class="bloco"><input type="checkbox" data-manual="pdf7_visivel"> O PDF das 3 fotos apareceu</label>
+    <label class="bloco"><input type="checkbox" data-manual="instalou"> Instalou na tela inicial</label>
+    <label class="bloco"><input type="checkbox" data-manual="aviso_atualizar"> Apareceu "Nova versão disponível" e atualizou</label>
+    <label class="bloco">Observações:<textarea id="obs" rows="3"></textarea></label>
+  </section>
+
+  <section class="cartao">
+    <h2>Relatório</h2>
+    <button id="btnTudo">Rodar 1, 4, 5 e 7</button>
+    <button id="btnCopiar">Copiar relatório</button>
+    <button id="btnLimpar">Limpar relatório</button>
+    <pre id="relatorio"></pre>
+    <textarea id="copiaManual" rows="4" hidden></textarea>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="https://accounts.google.com/gsi/client" async></script>
+</body>
+</html>
