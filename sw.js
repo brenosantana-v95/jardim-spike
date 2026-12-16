@@ -1,5 +1,5 @@
 /* Service worker do spike: só a casca. Respostas da API nunca passam por aqui (são POST para outra origem). */
-var VERSAO = "v1";
+var VERSAO = "v2";
 var CACHE = "jt-spike-casca-" + VERSAO;
 var CASCA = [
   "./", "index.html", "estilo.css", "config.js", "app.js", "manifest.webmanifest",
